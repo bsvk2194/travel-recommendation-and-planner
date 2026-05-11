@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+
+<html>
+<head>
+  <title>Travel Planner</title>
+
+<style>
+  body {
+    animation: fadeIn 0.5s ease-in;
+  }
+
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+</style>
+
+  <style>
+    body {
+      font-family: Arial;
+      text-align: center;
+      background: linear-gradient(to right, #4facfe, #00f2fe);
+      color: white;
+    }
+
+
+
+.container {
+  margin-top: 100px;
+}
+
+button {
+  padding: 15px 30px;
+  font-size: 18px;
+  border: none;
+  background: white;
+  color: black;
+  cursor: pointer;
+  border-radius: 8px;
+}
+
+
+  </style>
+</head>
+
+<body style="margin:0; font-family: Arial;">
+
+  <div id="hero" style="
+    height: 100vh;
+    background-size: cover;
+    background-position: center;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: white;
+    transition: background-image 1s ease-in-out;
+  ">
+
+
+<!-- dark overlay -->
+<div style="
+  position: absolute;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  background: rgba(0,0,0,0.5);
+"></div>
+
+<div id="overlay" style="
+  position:absolute;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  background:black;
+  opacity:0;
+  transition: opacity 0.8s ease;
+"></div>
+
+
+<!-- content -->
+<div style="position: relative;">
+
+  <h1 style="font-size: 42px;">🌍 Travel Planner</h1>
+
+  <p style="font-size:18px; margin-top:10px;">
+    Plan your perfect group trip using intelligent recommendations
+  </p>
+
+  <br>
+
+  <a href="/planner">
+    <button style="
+      padding:15px 30px;
+      font-size:18px;
+      border:none;
+      border-radius:8px;
+      background:#8360c3;
+      color:white;
+      cursor:pointer;
+    ">
+      Start Planning
+    </button>
+  </a>
+
+</div>
+
+
+  </div>
+
+
+<script>
+  const images = [
+    "https://images.unsplash.com/photo-1501785888041-af3ef285b470?w=1600",
+    "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=1600",
+    "https://images.unsplash.com/photo-1776377231755-42e7e9742a59?w=1600",
+    "https://images.unsplash.com/photo-1502602898657-3e91760cbb34?w=1600"
+  ];
+
+  let index = 0;
+  const hero = document.getElementById("hero");
+  const overlay = document.getElementById("overlay");
+
+  function changeBackground() {
+    overlay.style.opacity = 1;
+
+    setTimeout(() => {
+      hero.style.backgroundImage = `url('${images[index]}')`;
+      index = (index + 1) % images.length;
+      overlay.style.opacity = 0;
+    }, 400);
+  }
+
+  changeBackground();
+  setInterval(changeBackground, 4000);
+</script>
+
+<script>
+  document.querySelectorAll("a").forEach(link => {
+    link.addEventListener("click", function(e) {
+      if (this.href) {
+        e.preventDefault();
+        document.body.style.opacity = 0;
+
+        setTimeout(() => {
+          window.location = this.href;
+        }, 200);
+      }
+    });
+  });
+</script>
+
+</body>
+</html>

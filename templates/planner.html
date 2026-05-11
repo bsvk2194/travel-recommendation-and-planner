@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+
+<html>
+<head>
+  <title>Plan Your Trip</title>
+
+<style>
+  body {
+    animation: fadeIn 0.5s ease-in;
+  }
+
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+</style>
+
+  <style>
+    body {
+      font-family: Arial;
+      background-image: url('https://plus.unsplash.com/premium_photo-1681487924146-c091598b7e8a?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D');
+      background-size: cover;
+      color: white;
+      text-align: center;
+      margin: 0;
+    }
+
+
+.box {
+  background: rgba(255,255,255,0.08);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(255,255,255,0.2);
+
+  color: white;
+  padding: 20px;
+  margin: 50px auto;
+  width: 340px;
+  border-radius: 12px;
+}
+
+select, button {
+width: 100%;
+padding: 12px;
+margin-top: 10px;
+
+border-radius: 10px;
+border: 1px solid rgba(255,255,255,0.2);
+
+background: rgba(255,255,255,0.08);
+color: white;
+
+backdrop-filter: blur(10px);
+
+font-size: 15px;
+}
+
+option {
+color: black;
+}
+
+select:invalid {
+color: rgba(255,255,255,0.65);
+font-style: italic;
+}
+
+
+button {
+background: rgba(131,96,195,0.75);
+
+color: white;
+border: 1px solid rgba(255,255,255,0.15);
+
+cursor: pointer;
+
+transition: all 0.3s ease;
+
+box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+}
+
+button:hover {
+transform: translateY(-3px);
+
+background: rgba(131,96,195,0.95);
+
+box-shadow: 0 8px 25px rgba(0,0,0,0.35);
+}
+
+
+hr {
+  margin: 15px 0;
+}
+
+
+  </style>
+</head>
+
+<body>
+
+    <a href="/" style="
+      position:absolute;
+      top:20px;
+      left:20px;
+
+      background: rgba(255,255,255,0.1);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+
+      padding:10px 18px;
+      border-radius:30px;
+
+      color:white;
+      text-decoration:none;
+      font-weight:bold;
+
+      border:1px solid rgba(255,255,255,0.2);
+
+      transition:0.3s;
+      ">
+      Home </a>
+
+
+    <div style="
+    position: fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background: rgba(0,0,0,0.45);
+    z-index:-1;
+    "></div>
+
+  <h1>🧳 Plan Your Trip</h1>
+
+  <div class="box">
+    <form action="/recommend" method="POST">
+
+
+  <div id="users"></div>
+
+  <button type="button" onclick="addUser()">➕ Add User</button>
+
+  <br><br>
+
+  <button type="submit" onclick="showLoading(event)">✨ Plan Trip</button>
+
+  <p id="loading" style="display:none;">Planning your trip...</p>
+
+</form>
+
+<h3>Live Preferences</h3>
+<p id="summary">Select preferences...</p>
+
+
+  </div>
+
+  <script>
+    let userCount = 0;
+
+    function addUser() {
+      const userCount =
+      document.querySelectorAll(".user-section").length + 1;
+
+      const div = document.createElement("div");
+      
+      div.innerHTML =`
+      <div class="user-section">
+        <div style="
+          display:flex;
+          justify-content:space-between;
+          align-items:center;
+        ">
+
+          <h3 class = "user-title">User ${userCount}</h3>
+
+          <button type="button"
+            onclick="removeUser(this)"
+            style="
+              width:auto;
+              background:#ff4d4d;
+              padding:8px 12px;
+              border-radius:6px;
+            ">
+            Remove
+          </button>
+
+        </div>
+
+        <select name="budget${userCount}">
+          <option value="" disabled selected hidden>
+            Select Budget
+          </option>
+          <option value="low">Low</option>
+          <option value="medium">Medium</option>
+          <option value="high">High</option>
+        </select>
+
+        <select name="interest${userCount}">
+          <option value="" disabled selected hidden>
+            Select Interest
+          </option>
+          <option value="beach">Beach</option>
+          <option value="adventure">Adventure</option>
+          <option value="food">Food</option>
+          <option value="culture">Culture</option>
+        </select>
+
+        <hr>
+      </div>
+        `;
+
+      document.getElementById("users").appendChild(div);
+      renumberUsers();
+    }
+
+function removeUser(button) {
+  const section = button.closest(".user-section");
+
+  if (section) {
+    section.remove();
+    renumberUsers();
+  }
+}
+
+function renumberUsers() {
+  const users = document.querySelectorAll(".user-section");
+
+  users.forEach((user, index) => {
+    user.querySelector(".user-title").innerText =
+      `User ${index + 1}`;
+  });
+}
+
+    // Start with 2 users
+    addUser();
+    addUser();
+
+    function showLoading(event) {
+
+    const selects = document.querySelectorAll("select");
+
+    for (let select of selects) {
+    if (select.value === "") {
+
+      alert("Please select all budget and interest options.");
+
+      event.preventDefault();
+
+      return false;
+    }
+    
+
+}
+
+document.getElementById("loading").style.display = "block";
+}
+
+
+    document.addEventListener("change", () => {
+      const selects = document.querySelectorAll("select");
+      let text = "";
+
+      selects.forEach((s, i) => {
+        text += `User ${Math.floor(i/2)+1}: ${s.value} | `;
+      });
+
+      document.getElementById("summary").innerText = text;
+    });
+  </script>
+
+<script>
+  document.querySelectorAll("a").forEach(link => {
+    link.addEventListener("click", function(e) {
+      if (this.href) {
+        e.preventDefault();
+        document.body.style.opacity = 0;
+
+        setTimeout(() => {
+          window.location = this.href;
+        }, 200);
+      }
+    });
+  });
+</script>
+
+</body>
+</html>
